@@ -167,7 +167,7 @@ What the results show:
 - The calendar lists only jobs reports, CPI and Fed decisions, with dates from the BLS and Federal Reserve schedules as published in 2026.
 - `chain.json` is a one-time snapshot for the test and is not kept up to date.
 
-[`make_video.py`](examples/options_gate/make_video.py) renders a 48-second video of the chain, five orders with the model's decisions, and these scores. It needs Pillow and ffmpeg.
+[`options_gate.mp4`](examples/options_gate/options_gate.mp4) is a 48-second video of the chain, five orders with the model's decisions, and these scores. [`make_video.py`](examples/options_gate/make_video.py) renders it; it needs Pillow and ffmpeg.
 
 ## Troubleshooting
 
