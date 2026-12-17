@@ -11,11 +11,11 @@ Yes. Measured on one DGX Spark (GB10, 128 GB unified memory, DGX OS, ARM64):
 | | |
 |---|---|
 | Weights on disk | 7.1 GB (NVFP4) |
-| GPU memory in use while serving | about 10 GB |
+| GPU memory in use while serving | about 9 GB |
 | Time from `./start.sh` to ready | about 90 seconds (weights already downloaded) |
 | One request with 3 decisions | 93 ms median |
 
-A second Spark is not needed and this repo does not use one.
+A second Spark is not needed and this repo does not use one. Timings in this README vary by about 10% from run to run; the accuracy figures do not change.
 
 ## Requirements
 
@@ -130,7 +130,7 @@ Both tests below follow the same steps. Each has a `cases.jsonl` file and a `run
 2. **`run_eval.py` reads the file and takes the cases one at a time.**
 3. **For each case it sends one request to the server**: the text of the case as the `state`, plus the questions, which are defined in the `QUESTIONS` block at the top of the script.
 4. **The model returns a probability for each allowed answer**, in the format shown in the quick start.
-5. **The script compares the top answer with the expected one** and prints the accuracy for each question, the wrong answers and the timing.
+5. **The script compares the top answer with the expected one** and prints the accuracy for each question and the timing.
 
 The model never sees the expected answers. Only the text fields of a case are sent; the rest stays in the script for scoring.
 
@@ -166,7 +166,7 @@ What the results show:
 - **Event type and direction are reliable.** Both direction misses were small positives (a modest earnings beat, a first small dividend) that the model called neutral.
 - **The action misses sit on the digest/ignore line.** Five of the six were items labeled "daily digest" that the model chose to ignore, such as reaffirmed guidance and a planned CFO retirement. No item labeled "alert now" was missed.
 - **Confidence is usable as a filter.** In accuracy mode, every direction answer with confidence of 0.9 or more was right (35 of 40 answers). A system can accept those and send the rest to a larger model.
-- **Sending requests in parallel did not help.** With 16 requests in flight the Spark handled 6.5 items per second in accuracy mode and 11.8 in throughput mode, no better than one at a time. With `BATCH_INVARIANT=0`, accuracy mode reached 11.6 items per second at 16 in flight, and three borderline action answers changed.
+- **Sending requests in parallel did not help.** With 16 requests in flight the Spark handled 6 to 7 items per second in accuracy mode and 9 to 12 in throughput mode, no better than one at a time. With `BATCH_INVARIANT=0`, accuracy mode reached 11.6 items per second at 16 in flight, and three borderline action answers changed.
 
 ### Limits of this test
 
@@ -194,13 +194,13 @@ An agent or a person writes an option order in plain text. Before it goes to a b
 [`examples/options_gate/cases.jsonl`](examples/options_gate/cases.jsonl) holds 210 orders: seven structures, six expirations and four ways of wording, from `Sell 3 SPY Jan 29 2027 695 calls at 20.88.` to `BTO 3 SPY 01/29/27 730C / STO 3 SPY 01/29/27 735C, net debit 1.24`. The prices come from [`chain.json`](examples/options_gate/chain.json), a snapshot of the SPY option chain at the close on December 16, 2026. [`make_cases.py`](examples/options_gate/make_cases.py) builds each order from structured fields and computes the expected answers from those fields, so the answers are facts about the order, not a person's judgment.
 
 ```bash
-python3 examples/options_gate/run_eval.py            # the model works out the maximum loss itself
-python3 examples/options_gate/run_eval.py --facts    # code works out the maximum loss and adds it to the input
+python3 examples/options_gate/run_eval.py            # the model has to work out the maximum loss itself
+python3 examples/options_gate/run_eval.py --facts    # code works out the maximum loss and states it in the input
 ```
 
 ### Results on one DGX Spark
 
-| Decision | Model does the arithmetic | Code does the arithmetic |
+| Decision | Loss not given | Loss given by code |
 |---|---|---|
 | Structure (7 options) | 208/210 (99%) | 207/210 (99%) |
 | Gains if SPY rises or falls | 163/210 (78%) | 161/210 (77%) |
@@ -214,11 +214,12 @@ python3 examples/options_gate/run_eval.py --facts    # code works out the maximu
 
 What the results show:
 
-- **The model cannot multiply.** Asked to work out the maximum loss and compare it with the account, it is right 69% of the time and lets through 20 of the 56 orders that should be blocked. Given the figure, the size rule is 210 of 210 and no blocked order gets through.
-- **So split the work.** Code computes the numbers. The model reads the order, the account and the calendar, and applies the rules.
-- **Reading is strong.** It names the structure in 99% of orders across all four wordings, including telling a covered call from an uncovered one by the share count in the account line. Every date comparison is right.
-- **The remaining gate misses are on the safe side.** With the figure supplied, 12 of the 13 misses are orders over the 5% line sent to review instead of blocked.
-- **Two questions stay weak.** Direction is wrong mostly on sold options and spreads (a short put gains when SPY rises), and the strike question is wrong mostly on puts and on strikes within 0.5% of the price. Do these in code too, or fine-tune.
+- **Left to work out the loss itself, the model misses most oversized orders.** It flags only 25 of the 88 orders over the 2% limit. Its 69% on that question comes mostly from answering "within", which is right for 122 of the 210 orders. The question needs several steps (multiply, sometimes subtract, compare with a share of the account), and the test does not show which step fails.
+- **It also fails to apply a rule it has the facts for.** It says "unlimited loss" for all 30 uncovered calls, yet at the gate it blocks only 6 of them and allows 9. Those 9 are among the 20 orders it allows that should be blocked, out of 56.
+- **Stating the loss in the input fixes both.** With one added line such as "Maximum loss on this order: unlimited", the size rule is 210 of 210, all 30 uncovered calls are blocked, and no order that should be blocked is allowed.
+- **Reading is strong.** It names the structure in 99% of orders across all four wordings, and tells a covered call from an uncovered one by the share count in the account line in all 60 cases. Every date comparison is right.
+- **The remaining gate misses are too lenient, by one step.** With the loss stated, 12 of the 13 misses send an order over the 5% line to review instead of blocking it. The other allows an order that should go to review.
+- **Two questions stay weak.** Of the 49 direction misses, 43 are on sold options and spreads (a short put gains when SPY rises). All 43 misses on the strike question are on puts or on strikes within 0.5% of the price. Do these in code too, or fine-tune.
 
 ### Limits of this test
 

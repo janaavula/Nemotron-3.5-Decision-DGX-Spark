@@ -182,7 +182,7 @@ def scene_order(d, t, D, i):
 
 
 def scene_score(d, t, D):
-    header(d, f"Result on all {D['n']} orders", "Same orders, same model. The only change is who does the arithmetic.")
+    header(d, f"Result on all {D['n']} orders", "Same orders, same model. The second run adds one line to the input: the maximum loss, worked out by code.")
     raw, facts = D["raw"], D["facts"]
     tiles = [("Gate decision correct", f"{raw['acc']['gate']:.0%}", f"{facts['acc']['gate']:.0%}"),
              ("Orders that should be blocked, allowed", str(raw["leaked"]), str(facts["leaked"])),
@@ -202,9 +202,9 @@ def scene_score(d, t, D):
             d.text((ax + 78, 290), b, font=font(64, "bold"), fill=INK)
     # legend, then two bars per question
     d.rounded_rectangle([110, 448, 134, 472], 4, fill=ORANGE)
-    d.text((146, 444), "Model works out the maximum loss itself", font=font(24), fill=INK)
-    d.rounded_rectangle([760, 448, 784, 472], 4, fill=BLUE)
-    d.text((796, 444), "Code works out the maximum loss and hands it over", font=font(24), fill=INK)
+    d.text((146, 444), "Maximum loss not given", font=font(24), fill=INK)
+    d.rounded_rectangle([560, 448, 584, 472], 4, fill=BLUE)
+    d.text((596, 444), "Maximum loss given by code", font=font(24), fill=INK)
     labels = ROWS + [("gate", "Gate decision")]
     for j, (q, label) in enumerate(labels):
         y = 500 + j * 62
@@ -217,8 +217,8 @@ def scene_score(d, t, D):
                 d.rounded_rectangle([520, by, 520 + max(8, 1100 * v * k), by + 18], 4, fill=color)
                 d.text((520 + 1100 * v * k + 14, by - 4), f"{v:.0%}", font=font(22, "mono"), fill=INK)
     if t > 3.2:
-        d.text((110, H - 126), "Let code do the arithmetic. Let the model read the order and decide.",
-               font=font(34, "bold"), fill=INK)
+        d.text((110, H - 126), "Let code work out the numbers and state them. Let the model read the order and decide.",
+               font=font(32, "bold"), fill=INK)
     footer(d)
 
 
