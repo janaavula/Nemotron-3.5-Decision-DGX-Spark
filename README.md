@@ -291,6 +291,8 @@ What the results show:
 - The calendar lists only jobs reports, CPI and Fed decisions, with dates from the BLS and Federal Reserve schedules as published in 2026.
 - `chain.json` is a one-time snapshot for the test and is not kept up to date.
 
+[`spy_gate.mp4`](examples/options_gate/spy_gate.mp4) is a 42-second animation of two orders, the spread above and a simple call purchase, drawn on SPY prices and the event calendar with the model's answers. [`make_spy_animation.py`](examples/options_gate/make_spy_animation.py) renders it from [`facts.json`](examples/options_gate/facts.json), the answers saved by `run_eval.py --facts --json facts.json`; it needs Pillow and ffmpeg.
+
 ## Troubleshooting
 
 - **`A container named nemotron-decision already exists`**: run `./stop.sh` first.
