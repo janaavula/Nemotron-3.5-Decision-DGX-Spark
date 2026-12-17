@@ -1,6 +1,6 @@
 # Nemotron 3.5 Decision on one NVIDIA DGX Spark
 
-Run NVIDIA's [Nemotron 3.5 Decision 8B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4) locally on a single DGX Spark with vLLM, and try it on a financial task: triaging market news.
+Run NVIDIA's [Nemotron 3.5 Decision 8B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4) locally on a single DGX Spark with vLLM, and try it on two financial tasks: triaging market news and gating option orders.
 
 Nemotron 3.5 Decision is not a chat model. You give it some text (the "state"), one or more questions, and the allowed answers. It returns a probability for each answer and writes no text. That makes it a fit for routing, classification, gating and triage, where a larger model would be slow and expensive. See [NVIDIA's announcement](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/).
 
@@ -127,11 +127,53 @@ python3 examples/finance_triage/run_eval.py --concurrency 16 --repeat 10
 python3 examples/finance_triage/run_eval.py --json answers.json      # save every answer and its confidence
 ```
 
+## Second test: a gate for SPY option orders
+
+An agent or a person writes an option order in plain text. Before it goes to a broker, the model reads it and makes seven decisions in one request: what structure it is, which way it gains, whether the strike is in or out of the money, whether a scheduled event falls before expiration, whether the loss is unlimited, whether it breaks a 2% loss rule, and the result: allow, review or block.
+
+[`examples/options_gate/cases.jsonl`](examples/options_gate/cases.jsonl) holds 210 orders: seven structures, six expirations and four ways of wording, from `Sell 3 SPY Jan 29 2027 695 calls at 20.88.` to `BTO 3 SPY 01/29/27 730C / STO 3 SPY 01/29/27 735C, net debit 1.24`. The prices come from [`chain.json`](examples/options_gate/chain.json), a snapshot of the SPY option chain at the close on December 16, 2026. [`make_cases.py`](examples/options_gate/make_cases.py) builds each order from structured fields and computes the expected answers from those fields, so the answers are facts about the order, not a person's judgment.
+
+```bash
+python3 examples/options_gate/run_eval.py            # the model works out the maximum loss itself
+python3 examples/options_gate/run_eval.py --facts    # code works out the maximum loss and adds it to the input
+```
+
+### Results on one DGX Spark
+
+| Decision | Model does the arithmetic | Code does the arithmetic |
+|---|---|---|
+| Structure (7 options) | 208/210 (99%) | 207/210 (99%) |
+| Gains if SPY rises or falls | 163/210 (78%) | 161/210 (77%) |
+| Strike in, at or out of the money | 167/210 (80%) | 167/210 (80%) |
+| Event before expiration | 210/210 (100%) | 210/210 (100%) |
+| Unlimited loss | 176/210 (84%) | 198/210 (94%) |
+| Over the 2% loss rule | 144/210 (69%) | 210/210 (100%) |
+| Gate: allow, review or block | 145/210 (69%) | 197/210 (94%) |
+| Orders that should be blocked but were allowed | 20 | 0 |
+| Median time per order (7 decisions) | 229 ms | 242 ms |
+
+What the results show:
+
+- **The model cannot multiply.** Asked to work out the maximum loss and compare it with the account, it is right 69% of the time and lets through 20 of the 56 orders that should be blocked. Given the figure, the size rule is 210 of 210 and no blocked order gets through.
+- **So split the work.** Code computes the numbers. The model reads the order, the account and the calendar, and applies the rules.
+- **Reading is strong.** It names the structure in 99% of orders across all four wordings, including telling a covered call from an uncovered one by the share count in the account line. Every date comparison is right.
+- **The remaining gate misses are on the safe side.** With the figure supplied, 12 of the 13 misses are orders over the 5% line sent to review instead of blocked.
+- **Two questions stay weak.** Direction is wrong mostly on sold options and spreads (a short put gains when SPY rises), and the strike question is wrong mostly on puts and on strikes within 0.5% of the price. Do these in code too, or fine-tune.
+
+### Limits of this test
+
+- The orders are generated, not taken from real accounts, and the rules (2% and 5% of account value) are an example policy.
+- Code that can compute the maximum loss already has the order as structured fields. The model earns its place where part of the input is free text; this test measures that reading and the rule-following, not a full pipeline.
+- The calendar lists only jobs reports, CPI and Fed decisions, with dates from the BLS and Federal Reserve schedules as published in 2026.
+- `chain.json` is a one-time snapshot for the test and is not kept up to date.
+
+[`make_video.py`](examples/options_gate/make_video.py) renders a 48-second video of the chain, five orders with the model's decisions, and these scores. It needs Pillow and ffmpeg.
+
 ## Troubleshooting
 
 - **`A container named nemotron-decision already exists`**: run `./stop.sh` first.
 - **The server stops while loading**: `start.sh` prints the end of its log. The usual cause is another model already holding the Spark's memory; stop it, or lower `GPU_FRACTION`.
-- **Port already in use**: choose another with `PORT=9000 ./start.sh`, and pass `--url http://127.0.0.1:9000/v1/systemone` to the test.
+- **Port already in use**: choose another with `PORT=9000 ./start.sh`, and pass `--url http://127.0.0.1:9000/v1/systemone` to the tests.
 - **Input rejected as too long**: raise `MAX_TOKENS` (up to `131073`). Inputs over the limit are rejected, not cut.
 
 ## Credits and license
