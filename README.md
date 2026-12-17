@@ -81,8 +81,23 @@ How to read it:
 
 - **`direction`**: the model picked `bearish`, with a probability of 0.999.
 - **`material`**: the probability that the answer is yes is 0.94, so alert the investor.
-- **`severity`**: `score` is the average level weighted by probability, 2.70 on the 0 to 4 scale. The most likely single level is 3, "major", at 0.70.
+- **`severity`**: the model gives a probability for each level and reports two numbers from them, explained below.
 - **`confidence`**: the probability of the top answer. Use it to decide which answers to accept and which to send to a larger model.
+
+The two severity numbers come from the same five probabilities:
+
+| Level | Name | Probability |
+|---|---|---|
+| 0 | negligible | 0.0009 |
+| 1 | minor | 0.0073 |
+| 2 | moderate | 0.2900 |
+| 3 | major | 0.6957 |
+| 4 | critical | 0.0062 |
+
+- **Most likely level: 3, "major", at 0.70.** This is the row with the highest probability, and it is what `confidence` reports.
+- **`score`: 2.70.** This is the average of the levels, each weighted by its probability: (0 × 0.0009) + (1 × 0.0073) + (2 × 0.29) + (3 × 0.6957) + (4 × 0.0062) ≈ 2.70.
+
+The score lands below 3 because the model put a 29% chance on "moderate", so 2.70 reads as "major, leaning a little toward moderate". Use the level when you need a label, such as tagging an item as major. Use the score when you need to rank items or set a threshold, such as alerting on anything above 2.5.
 
 There are three question types:
 
