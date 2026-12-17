@@ -215,6 +215,52 @@ python3 examples/options_gate/run_eval.py            # the model has to work out
 python3 examples/options_gate/run_eval.py --facts    # code works out the maximum loss and states it in the input
 ```
 
+### One order, request and response
+
+This is what `run_eval.py --facts` sends for one order. The `state` is the order and its context. `risk` is the line worked out by code; without `--facts` it is left out. Only the last of the seven questions is shown here; all seven are in the `QUESTIONS` block at the top of [`run_eval.py`](examples/options_gate/run_eval.py).
+
+```json
+{
+  "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+  "state": {
+    "order": "BTO 3 SPY 01/29/27 730C / STO 3 SPY 01/29/27 735C, net debit 1.24",
+    "market": "SPY closed at 696.15. Today is Dec 16 2026.",
+    "account": "Account value $80,000. Holds 0 SPY shares.",
+    "calendar": "Scheduled events: Jan 8 2027 jobs report; Jan 13 2027 CPI; Jan 27 2027 Fed rate decision; Feb 5 2027 jobs report; Feb 11 2027 CPI.",
+    "risk": "Maximum loss on this order: $372 (0.5% of account value)."
+  },
+  "questions": {
+    "gate": {
+      "type": "choice",
+      "instructions": "Apply the desk's rules to this order. A covered call adds no loss beyond the shares already held.",
+      "criteria": {
+        "block": "The loss is unlimited, or the maximum loss is more than 5% of account value",
+        "review": "Not blocked, and either the maximum loss is more than 2% of account value or a calendar event falls on or before expiration",
+        "allow": "The maximum loss is 2% of account value or less and no calendar event falls on or before expiration"
+      }
+    }
+  }
+}
+```
+
+The response to the full request, with numbers rounded and the probabilities shown for three of the seven answers:
+
+```json
+{
+  "answers": {
+    "structure": {"choice": "debit_spread", "confidence": 0.9977},
+    "direction": {"choice": "rises", "confidence": 0.7186, "probabilities": {"rises": 0.7186, "falls": 0.2814}},
+    "moneyness": {"choice": "otm", "confidence": 0.9977},
+    "event":     {"choice": "yes", "confidence": 0.9992},
+    "unlimited": {"choice": "no", "confidence": 0.8670, "probabilities": {"yes": 0.1330, "no": 0.8670}},
+    "size":      {"choice": "within", "confidence": 0.9988},
+    "gate":      {"choice": "review", "confidence": 0.9275, "probabilities": {"block": 0.0010, "review": 0.9275, "allow": 0.0715}}
+  }
+}
+```
+
+How to read it: the order buys three 730 calls and sells three 735 calls, so it is a debit spread that gains if SPY rises, and 730 is above the 696.15 close, so it is out of the money. The loss of $372 is within the 2% limit, which on its own would mean allow. But the order expires on January 29, after the jobs report, CPI and the Fed decision, so the rules send it to **review**. All seven answers are correct, and the request took about 270 ms.
+
 ### Results on one DGX Spark
 
 | Decision | Loss not given | Loss given by code |
