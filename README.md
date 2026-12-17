@@ -49,7 +49,40 @@ curl http://127.0.0.1:8010/v1/systemone -H 'Content-Type: application/json' -d '
 }'
 ```
 
-The answer has one entry per question: `bearish` at 0.999, `material` at 0.99, and a severity of 2.8 on the 0 to 4 scale ("major" is the most likely level).
+The answer has one entry per question. This is the response, with numbers rounded and the `id`, `usage` and `diagnostics` fields left out:
+
+```json
+{
+  "answers": {
+    "direction": {
+      "type": "choice",
+      "choice": "bearish",
+      "probabilities": {"bullish": 0.0004, "bearish": 0.9989, "neutral": 0.0008},
+      "confidence": 0.9989
+    },
+    "material": {
+      "type": "noul",
+      "noul": 0.9433,
+      "probabilities": {"yes": 0.9433, "no": 0.0567},
+      "confidence": 0.9433
+    },
+    "severity": {
+      "type": "score",
+      "score": 2.70,
+      "legend": {"0": "negligible", "1": "minor", "2": "moderate", "3": "major", "4": "critical"},
+      "probabilities": {"0": 0.0009, "1": 0.0073, "2": 0.2900, "3": 0.6957, "4": 0.0062},
+      "confidence": 0.6957
+    }
+  }
+}
+```
+
+How to read it:
+
+- **`direction`**: the model picked `bearish`, with a probability of 0.999.
+- **`material`**: the probability that the answer is yes is 0.94, so alert the investor.
+- **`severity`**: `score` is the average level weighted by probability, 2.70 on the 0 to 4 scale. The most likely single level is 3, "major", at 0.70.
+- **`confidence`**: the probability of the top answer. Use it to decide which answers to accept and which to send to a larger model.
 
 There are three question types:
 
