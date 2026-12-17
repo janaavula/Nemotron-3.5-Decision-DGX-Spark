@@ -1,0 +1,922 @@
+[
+ {
+  "id": 1,
+  "company": "Northwind Semiconductors",
+  "ms": 95.0,
+  "event": {
+   "expected": "earnings",
+   "got": "earnings",
+   "confidence": 0.999,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bullish",
+   "got": "bullish",
+   "confidence": 0.9989,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9233,
+   "ok": true
+  }
+ },
+ {
+  "id": 2,
+  "company": "Halcyon Retail Group",
+  "ms": 91.4,
+  "event": {
+   "expected": "earnings",
+   "got": "earnings",
+   "confidence": 0.9991,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.9988,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9986,
+   "ok": true
+  }
+ },
+ {
+  "id": 3,
+  "company": "Bluepeak Utilities",
+  "ms": 90.1,
+  "event": {
+   "expected": "earnings",
+   "got": "earnings",
+   "confidence": 0.9987,
+   "ok": true
+  },
+  "direction": {
+   "expected": "neutral",
+   "got": "neutral",
+   "confidence": 0.9981,
+   "ok": true
+  },
+  "action": {
+   "expected": "daily_digest",
+   "got": "ignore",
+   "confidence": 0.826,
+   "ok": false
+  }
+ },
+ {
+  "id": 4,
+  "company": "Corvid Software",
+  "ms": 88.2,
+  "event": {
+   "expected": "earnings",
+   "got": "earnings",
+   "confidence": 0.999,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.9966,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.5919,
+   "ok": true
+  }
+ },
+ {
+  "id": 5,
+  "company": "Marlow Foods",
+  "ms": 88.1,
+  "event": {
+   "expected": "earnings",
+   "got": "earnings",
+   "confidence": 0.9986,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bullish",
+   "got": "neutral",
+   "confidence": 0.8659,
+   "ok": false
+  },
+  "action": {
+   "expected": "daily_digest",
+   "got": "daily_digest",
+   "confidence": 0.9977,
+   "ok": true
+  }
+ },
+ {
+  "id": 6,
+  "company": "Arden Medical Devices",
+  "ms": 93.7,
+  "event": {
+   "expected": "guidance",
+   "got": "guidance",
+   "confidence": 0.9986,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bullish",
+   "got": "bullish",
+   "confidence": 0.9989,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9641,
+   "ok": true
+  }
+ },
+ {
+  "id": 7,
+  "company": "Kestrel Airlines",
+  "ms": 89.7,
+  "event": {
+   "expected": "guidance",
+   "got": "guidance",
+   "confidence": 0.9986,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.9988,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9959,
+   "ok": true
+  }
+ },
+ {
+  "id": 8,
+  "company": "Pinecrest Insurance",
+  "ms": 85.9,
+  "event": {
+   "expected": "guidance",
+   "got": "guidance",
+   "confidence": 0.998,
+   "ok": true
+  },
+  "direction": {
+   "expected": "neutral",
+   "got": "neutral",
+   "confidence": 0.9965,
+   "ok": true
+  },
+  "action": {
+   "expected": "daily_digest",
+   "got": "ignore",
+   "confidence": 0.9762,
+   "ok": false
+  }
+ },
+ {
+  "id": 9,
+  "company": "Solvane Chemicals",
+  "ms": 85.1,
+  "event": {
+   "expected": "guidance",
+   "got": "guidance",
+   "confidence": 0.9988,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.9926,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.7417,
+   "ok": true
+  }
+ },
+ {
+  "id": 10,
+  "company": "Juniper Payments",
+  "ms": 89.0,
+  "event": {
+   "expected": "guidance",
+   "got": "guidance",
+   "confidence": 0.9986,
+   "ok": true
+  },
+  "direction": {
+   "expected": "neutral",
+   "got": "neutral",
+   "confidence": 0.9562,
+   "ok": true
+  },
+  "action": {
+   "expected": "daily_digest",
+   "got": "ignore",
+   "confidence": 0.7655,
+   "ok": false
+  }
+ },
+ {
+  "id": 11,
+  "company": "Orbital Dynamics",
+  "ms": 111.4,
+  "event": {
+   "expected": "m_and_a",
+   "got": "m_and_a",
+   "confidence": 0.9988,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bullish",
+   "got": "bullish",
+   "confidence": 0.9832,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9822,
+   "ok": true
+  }
+ },
+ {
+  "id": 12,
+  "company": "Granite Peak Bancorp",
+  "ms": 93.9,
+  "event": {
+   "expected": "m_and_a",
+   "got": "m_and_a",
+   "confidence": 0.9986,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.8941,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.6639,
+   "ok": true
+  }
+ },
+ {
+  "id": 13,
+  "company": "Lumos Therapeutics",
+  "ms": 112.4,
+  "event": {
+   "expected": "m_and_a",
+   "got": "m_and_a",
+   "confidence": 0.9984,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.892,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9176,
+   "ok": true
+  }
+ },
+ {
+  "id": 14,
+  "company": "Tidewater Tools",
+  "ms": 89.0,
+  "event": {
+   "expected": "m_and_a",
+   "got": "m_and_a",
+   "confidence": 0.9983,
+   "ok": true
+  },
+  "direction": {
+   "expected": "neutral",
+   "got": "neutral",
+   "confidence": 0.9969,
+   "ok": true
+  },
+  "action": {
+   "expected": "daily_digest",
+   "got": "ignore",
+   "confidence": 0.9896,
+   "ok": false
+  }
+ },
+ {
+  "id": 15,
+  "company": "Ridgeline Media",
+  "ms": 112.9,
+  "event": {
+   "expected": "m_and_a",
+   "got": "m_and_a",
+   "confidence": 0.9982,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bullish",
+   "got": "bullish",
+   "confidence": 0.9839,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9185,
+   "ok": true
+  }
+ },
+ {
+  "id": 16,
+  "company": "Calloway Biotech",
+  "ms": 110.9,
+  "event": {
+   "expected": "leadership",
+   "got": "leadership",
+   "confidence": 0.9979,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.9978,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9908,
+   "ok": true
+  }
+ },
+ {
+  "id": 17,
+  "company": "Sterling Home Builders",
+  "ms": 86.4,
+  "event": {
+   "expected": "leadership",
+   "got": "leadership",
+   "confidence": 0.9981,
+   "ok": true
+  },
+  "direction": {
+   "expected": "neutral",
+   "got": "neutral",
+   "confidence": 0.9971,
+   "ok": true
+  },
+  "action": {
+   "expected": "ignore",
+   "got": "ignore",
+   "confidence": 0.9922,
+   "ok": true
+  }
+ },
+ {
+  "id": 18,
+  "company": "Brightwater Energy",
+  "ms": 86.5,
+  "event": {
+   "expected": "leadership",
+   "got": "leadership",
+   "confidence": 0.9983,
+   "ok": true
+  },
+  "direction": {
+   "expected": "neutral",
+   "got": "neutral",
+   "confidence": 0.9972,
+   "ok": true
+  },
+  "action": {
+   "expected": "daily_digest",
+   "got": "ignore",
+   "confidence": 0.859,
+   "ok": false
+  }
+ },
+ {
+  "id": 19,
+  "company": "Zephyr Motors",
+  "ms": 89.7,
+  "event": {
+   "expected": "leadership",
+   "got": "leadership",
+   "confidence": 0.9982,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bullish",
+   "got": "bullish",
+   "confidence": 0.9706,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.4986,
+   "ok": true
+  }
+ },
+ {
+  "id": 20,
+  "company": "Oakhaven REIT",
+  "ms": 108.9,
+  "event": {
+   "expected": "leadership",
+   "got": "leadership",
+   "confidence": 0.9986,
+   "ok": true
+  },
+  "direction": {
+   "expected": "neutral",
+   "got": "neutral",
+   "confidence": 0.9974,
+   "ok": true
+  },
+  "action": {
+   "expected": "ignore",
+   "got": "ignore",
+   "confidence": 0.9717,
+   "ok": true
+  }
+ },
+ {
+  "id": 21,
+  "company": "Ironwood Industrial",
+  "ms": 89.2,
+  "event": {
+   "expected": "capital_return",
+   "got": "capital_return",
+   "confidence": 0.998,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bullish",
+   "got": "bullish",
+   "confidence": 0.9977,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.7047,
+   "ok": true
+  }
+ },
+ {
+  "id": 22,
+  "company": "Coastal Pipeline Partners",
+  "ms": 110.4,
+  "event": {
+   "expected": "capital_return",
+   "got": "capital_return",
+   "confidence": 0.9982,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.9973,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.8256,
+   "ok": true
+  }
+ },
+ {
+  "id": 23,
+  "company": "Meridian Consumer Brands",
+  "ms": 88.4,
+  "event": {
+   "expected": "capital_return",
+   "got": "capital_return",
+   "confidence": 0.9978,
+   "ok": true
+  },
+  "direction": {
+   "expected": "neutral",
+   "got": "neutral",
+   "confidence": 0.9955,
+   "ok": true
+  },
+  "action": {
+   "expected": "ignore",
+   "got": "ignore",
+   "confidence": 0.6508,
+   "ok": true
+  }
+ },
+ {
+  "id": 24,
+  "company": "Lark Telecom",
+  "ms": 109.5,
+  "event": {
+   "expected": "capital_return",
+   "got": "capital_return",
+   "confidence": 0.9978,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.9949,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.873,
+   "ok": true
+  }
+ },
+ {
+  "id": 25,
+  "company": "Summit Software",
+  "ms": 110.5,
+  "event": {
+   "expected": "capital_return",
+   "got": "capital_return",
+   "confidence": 0.998,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bullish",
+   "got": "neutral",
+   "confidence": 0.7797,
+   "ok": false
+  },
+  "action": {
+   "expected": "daily_digest",
+   "got": "daily_digest",
+   "confidence": 0.9837,
+   "ok": true
+  }
+ },
+ {
+  "id": 26,
+  "company": "Nova Fusion Energy",
+  "ms": 115.2,
+  "event": {
+   "expected": "financing",
+   "got": "financing",
+   "confidence": 0.9979,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.9974,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9227,
+   "ok": true
+  }
+ },
+ {
+  "id": 27,
+  "company": "Harborview Hotels",
+  "ms": 90.3,
+  "event": {
+   "expected": "financing",
+   "got": "financing",
+   "confidence": 0.9978,
+   "ok": true
+  },
+  "direction": {
+   "expected": "neutral",
+   "got": "neutral",
+   "confidence": 0.7412,
+   "ok": true
+  },
+  "action": {
+   "expected": "daily_digest",
+   "got": "daily_digest",
+   "confidence": 0.5146,
+   "ok": true
+  }
+ },
+ {
+  "id": 28,
+  "company": "Quill Therapeutics",
+  "ms": 112.1,
+  "event": {
+   "expected": "financing",
+   "got": "financing",
+   "confidence": 0.998,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.997,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9273,
+   "ok": true
+  }
+ },
+ {
+  "id": 29,
+  "company": "Atlas Data Centers",
+  "ms": 111.2,
+  "event": {
+   "expected": "financing",
+   "got": "financing",
+   "confidence": 0.9974,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bullish",
+   "got": "bullish",
+   "confidence": 0.9944,
+   "ok": true
+  },
+  "action": {
+   "expected": "daily_digest",
+   "got": "alert_now",
+   "confidence": 0.886,
+   "ok": false
+  }
+ },
+ {
+  "id": 30,
+  "company": "Verdant Agritech",
+  "ms": 112.3,
+  "event": {
+   "expected": "financing",
+   "got": "financing",
+   "confidence": 0.9978,
+   "ok": true
+  },
+  "direction": {
+   "expected": "neutral",
+   "got": "neutral",
+   "confidence": 0.9964,
+   "ok": true
+  },
+  "action": {
+   "expected": "ignore",
+   "got": "ignore",
+   "confidence": 0.9964,
+   "ok": true
+  }
+ },
+ {
+  "id": 31,
+  "company": "Elara Biosciences",
+  "ms": 109.4,
+  "event": {
+   "expected": "legal_regulatory",
+   "got": "legal_regulatory",
+   "confidence": 0.9961,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bullish",
+   "got": "bullish",
+   "confidence": 0.9987,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.8585,
+   "ok": true
+  }
+ },
+ {
+  "id": 32,
+  "company": "Pallas Fintech",
+  "ms": 110.5,
+  "event": {
+   "expected": "legal_regulatory",
+   "got": "legal_regulatory",
+   "confidence": 0.9969,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.9988,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9949,
+   "ok": true
+  }
+ },
+ {
+  "id": 33,
+  "company": "Dunmore Agrochemical",
+  "ms": 89.5,
+  "event": {
+   "expected": "legal_regulatory",
+   "got": "legal_regulatory",
+   "confidence": 0.9972,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.9987,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.995,
+   "ok": true
+  }
+ },
+ {
+  "id": 34,
+  "company": "Crestline Foods",
+  "ms": 85.2,
+  "event": {
+   "expected": "legal_regulatory",
+   "got": "legal_regulatory",
+   "confidence": 0.9979,
+   "ok": true
+  },
+  "direction": {
+   "expected": "neutral",
+   "got": "neutral",
+   "confidence": 0.9982,
+   "ok": true
+  },
+  "action": {
+   "expected": "ignore",
+   "got": "ignore",
+   "confidence": 0.9392,
+   "ok": true
+  }
+ },
+ {
+  "id": 35,
+  "company": "Vireo Networks",
+  "ms": 86.5,
+  "event": {
+   "expected": "legal_regulatory",
+   "got": "legal_regulatory",
+   "confidence": 0.9975,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bullish",
+   "got": "bullish",
+   "confidence": 0.998,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9907,
+   "ok": true
+  }
+ },
+ {
+  "id": 36,
+  "company": "Stratos Aerospace",
+  "ms": 86.5,
+  "event": {
+   "expected": "operations",
+   "got": "operations",
+   "confidence": 0.9977,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bullish",
+   "got": "bullish",
+   "confidence": 0.9985,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9427,
+   "ok": true
+  }
+ },
+ {
+  "id": 37,
+  "company": "Polar Cold Storage",
+  "ms": 86.7,
+  "event": {
+   "expected": "operations",
+   "got": "operations",
+   "confidence": 0.9975,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.9985,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9934,
+   "ok": true
+  }
+ },
+ {
+  "id": 38,
+  "company": "Mosaic Components",
+  "ms": 108.9,
+  "event": {
+   "expected": "operations",
+   "got": "operations",
+   "confidence": 0.9975,
+   "ok": true
+  },
+  "direction": {
+   "expected": "bearish",
+   "got": "bearish",
+   "confidence": 0.9979,
+   "ok": true
+  },
+  "action": {
+   "expected": "alert_now",
+   "got": "alert_now",
+   "confidence": 0.9902,
+   "ok": true
+  }
+ },
+ {
+  "id": 39,
+  "company": "Evergreen Outdoor",
+  "ms": 111.7,
+  "event": {
+   "expected": "operations",
+   "got": "operations",
+   "confidence": 0.9979,
+   "ok": true
+  },
+  "direction": {
+   "expected": "neutral",
+   "got": "neutral",
+   "confidence": 0.9905,
+   "ok": true
+  },
+  "action": {
+   "expected": "ignore",
+   "got": "ignore",
+   "confidence": 0.5462,
+   "ok": true
+  }
+ },
+ {
+  "id": 40,
+  "company": "Helix Robotics",
+  "ms": 109.8,
+  "event": {
+   "expected": "operations",
+   "got": "operations",
+   "confidence": 0.9977,
+   "ok": true
+  },
+  "direction": {
+   "expected": "neutral",
+   "got": "neutral",
+   "confidence": 0.9637,
+   "ok": true
+  },
+  "action": {
+   "expected": "daily_digest",
+   "got": "daily_digest",
+   "confidence": 0.9039,
+   "ok": true
+  }
+ }
+]
