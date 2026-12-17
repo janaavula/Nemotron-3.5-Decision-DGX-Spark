@@ -136,5 +136,6 @@ python3 examples/finance_triage/run_eval.py --json answers.json      # save ever
 
 ## Credits and license
 
+- This repo's scripts and test set: [MIT](LICENSE).
 - Model: [nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4), under the [OpenMDW License 1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1). This repo does not include the weights.
 - Serving: [vLLM](https://github.com/vllm-project/vllm), using the image named on the model card.
