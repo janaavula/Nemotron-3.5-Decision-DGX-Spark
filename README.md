@@ -107,6 +107,23 @@ There are three question types:
 | `noul` | a yes/no question | the probability of yes |
 | `score` | an ordered list of levels | the expected level and a probability for each |
 
+Each question is answered on its own, so ask only the ones your decision needs. A request with a single question is valid. More questions take more time: three took about 90 ms here, and the seven in the options test took about 240 ms.
+
+You can act on one answer or combine several in your own code. Two rules for the response above:
+
+```python
+a = response["answers"]
+
+# One signal: alert when the model is at least 90% sure the news is material.
+alert = a["material"]["noul"] >= 0.9                      # 0.9433 -> True
+
+# Combined: alert only when the news is material and severe, and label it by direction.
+alert = a["material"]["noul"] >= 0.9 and a["severity"]["score"] >= 2.5    # 0.9433 and 2.70 -> True
+label = a["direction"]["choice"]                          # "bearish"
+```
+
+Both rules send an alert for this news item, and the second marks it as bearish. The thresholds 0.9 and 2.5 are examples; choose your own from how the model scores your data.
+
 Stop the server and free its memory with `./stop.sh`.
 
 ## Settings
