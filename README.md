@@ -122,6 +122,18 @@ Set these before `./start.sh`, for example `PORT=9000 ./start.sh`.
 | `GPU_FRACTION` | `0.25` | Share of the Spark's memory vLLM may take. vLLM's own default of 0.9 would claim most of the Spark's unified memory, which the CPU also uses. |
 | `BATCH_INVARIANT` | `1` | Scores do not depend on what else is being processed at the same moment |
 
+## How the tests work
+
+Both tests below follow the same steps. Each has a `cases.jsonl` file and a `run_eval.py` script.
+
+1. **`cases.jsonl` holds the test cases, one per line.** JSONL means "JSON Lines": every line is one complete JSON record, here a news item or an option order together with its expected answers.
+2. **`run_eval.py` reads the file and takes the cases one at a time.**
+3. **For each case it sends one request to the server**: the text of the case as the `state`, plus the questions, which are defined in the `QUESTIONS` block at the top of the script.
+4. **The model returns a probability for each allowed answer**, in the format shown in the quick start.
+5. **The script compares the top answer with the expected one** and prints the accuracy for each question, the wrong answers and the timing.
+
+The model never sees the expected answers. Only the text fields of a case are sent; the rest stays in the script for scoring.
+
 ## Financial test: market-news triage
 
 A news desk for individual investors sees a stream of company announcements. Most are routine; a few need an alert within seconds. For every item the model makes three decisions in one request:
